@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Trdervarry — Trader Varry Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-soft: #fafafa;
+        --ink: #111111;
+        --body: #3f3f46;
+        --muted: #71717a;
+        --line: #e4e4e7;
+        --line-dark: #d4d4d8;
+        --black: #111111;
+        --black-hover: #2b2b2b;
+        --note-bg: #f4f4f5;
+        --note-border: #e4e4e7;
+        --note-ink: #27272a;
+        --face-w: 252px;
+        --face-h: 344px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 5vw; }
+      a { color: inherit; }
+      button { font-family: inherit; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 68px;
+      }
+      .wordmark {
+        font-weight: 700;
+        font-size: 21px;
+        letter-spacing: 0.14em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .wordmark span { font-weight: 400; }
+      .main-nav { display: flex; align-items: center; gap: 30px; }
+      .main-nav a.nav-link {
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--body);
+      }
+      .main-nav a.nav-link:hover { color: var(--ink); }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--black);
+        color: #ffffff;
+        border: 1px solid var(--black);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 11px 24px;
+        min-height: 46px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s ease;
+      }
+      .btn:hover { background: var(--black-hover); }
+      .btn.small { padding: 9px 18px; min-height: 40px; font-size: 14px; }
+      .btn.ghost {
+        background: #ffffff;
+        color: var(--ink);
+        border-color: var(--line-dark);
+      }
+      .btn.ghost:hover { background: var(--bg-soft); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 72px 0 60px; text-align: center; }
+      .hero h1 {
+        margin: 0 auto;
+        max-width: 720px;
+        font-size: clamp(32px, 5vw, 50px);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .hero p {
+        margin: 20px auto 0;
+        max-width: 560px;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--body);
+      }
+      .hero-cta {
+        margin-top: 30px;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero-meta {
+        margin-top: 34px;
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .hero-meta span { padding: 0 16px; }
+      .hero-meta span + span { border-left: 1px solid var(--line); }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 68px 0; }
+      section.block.soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .sec-head { text-align: center; max-width: 620px; margin: 0 auto 8px; }
+      .sec-head h2 { margin: 0; font-size: clamp(25px, 3.4vw, 34px); font-weight: 700; line-height: 1.25; }
+      .sec-head p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--body); }
+
+      /* ---------- Course carousel ---------- */
+      .stage-shell { margin-top: 26px; }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        padding: 16px 0 20px;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      }
+      .stage.dragging { cursor: grabbing; }
+      .stage:focus-visible { outline-offset: -3px; }
+      .track {
+        display: flex;
+        gap: 22px;
+        will-change: transform;
+      }
+      .face {
+        flex: 0 0 var(--face-w);
+        width: var(--face-w);
+        height: var(--face-h);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        will-change: transform, opacity;
+      }
+      .cover { height: 178px; background: var(--black); flex: none; display: flex; align-items: center; justify-content: center; }
+      .cover svg { width: 78%; height: 78%; display: block; }
+      .face-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+      .chip {
+        align-self: flex-start;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 1px solid var(--line-dark);
+        border-radius: 999px;
+        padding: 3px 10px;
+        color: var(--body);
+      }
+      .face-title { font-size: 17px; font-weight: 600; line-height: 1.3; }
+      .face-meta { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: auto; }
+      .ring-controls {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+      }
+      .arrow-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line-dark);
+        background: #ffffff;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .arrow-btn:hover { background: var(--bg-soft); }
+      .dots { display: flex; gap: 9px; }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+      }
+      .dot.active { background: var(--ink); }
+      .drag-hint { text-align: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); font-weight: 500; }
+
+      /* ---------- Course details panel ---------- */
+      .details {
+        margin: 34px auto 0;
+        max-width: 920px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 30px 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 36px;
+        text-align: left;
+        transition: opacity 0.18s ease;
+      }
+      .details.fading { opacity: 0.25; }
+      .details h3 { margin: 10px 0 0; font-size: 24px; font-weight: 700; line-height: 1.3; }
+      .details .desc { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: var(--body); }
+      .meta-row {
+        margin-top: 18px;
+        display: flex;
+        gap: 26px;
+        flex-wrap: wrap;
+      }
+      .meta-item .meta-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+      .meta-item .meta-value { font-size: 15px; font-weight: 600; margin-top: 3px; }
+      .includes h4 { margin: 2px 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--body); }
+      .includes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+      .includes li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.5; color: var(--body); align-items: flex-start; }
+      .includes li svg { flex: none; margin-top: 3px; }
+      .buy-row {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .price-note { font-size: 14px; color: var(--muted); font-weight: 500; }
+      .buy-btn { padding: 13px 44px; min-height: 50px; font-size: 16px; border-radius: 8px; }
+      .note {
+        grid-column: 1 / -1;
+        background: var(--note-bg);
+        border: 1px solid var(--note-border);
+        color: var(--note-ink);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 500;
+        margin: 0;
+      }
+      .note[hidden] { display: none; }
+      .sample-line { text-align: center; margin: 16px auto 0; max-width: 640px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+      /* ---------- Included / steps ---------- */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 42px; }
+      .feature { border: 1px solid var(--line); border-radius: 12px; padding: 26px 24px; background: #ffffff; }
+      .feature .icon {
+        width: 46px; height: 46px; border-radius: 10px; background: var(--black);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+      }
+      .feature h3 { margin: 0; font-size: 16.5px; font-weight: 600; }
+      .feature p { margin: 9px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--body); }
+      .step { border: 1px solid var(--line); border-radius: 12px; padding: 26px 24px; background: #ffffff; }
+      .step .num {
+        width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 16px; margin-bottom: 16px;
+      }
+      .step h3 { margin: 0; font-size: 16.5px; font-weight: 600; }
+      .step p { margin: 9px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--body); }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 760px; margin: 40px auto 0; }
+      .faq details { border: 1px solid var(--line); border-radius: 12px; background: #ffffff; }
+      .faq details + details { margin-top: 12px; }
+      .faq summary {
+        cursor: pointer; list-style: none; padding: 18px 22px;
+        font-weight: 600; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .plus { font-weight: 400; font-size: 20px; line-height: 1; color: var(--muted); }
+      .faq details p { margin: 0; padding: 0 22px 20px; font-size: 14.5px; line-height: 1.65; color: var(--body); }
+
+      /* ---------- Footer ---------- */
+      footer { background: var(--black); color: #ffffff; margin-top: 0; }
+      .footer-in { padding: 44px 0 38px; display: flex; justify-content: space-between; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+      .footer-in .wordmark { color: #ffffff; }
+      .footer-in p { margin: 10px 0 0; font-size: 13.5px; color: #a1a1aa; line-height: 1.6; max-width: 340px; }
+      .footer-nav { display: flex; gap: 26px; flex-wrap: wrap; }
+      .footer-nav a { color: #e4e4e7; text-decoration: none; font-size: 14px; font-weight: 500; }
+      .footer-nav a:hover { color: #ffffff; }
+      .footer-base { border-top: 1px solid #27272a; padding: 18px 0 22px; font-size: 12.5px; color: #71717a; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 860px) {
+        .main-nav a.nav-link { display: none; }
+        .hero { padding: 50px 0 44px; }
+        section.block { padding: 52px 0; }
+        :root { --face-w: 216px; --face-h: 308px; }
+        .cover { height: 152px; }
+        .details { grid-template-columns: 1fr; gap: 24px; padding: 24px 22px; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .hero-meta span { padding: 0 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .details { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="wordmark" href="#top">TRDER<span>VARRY</span></a>
+        <nav class="main-nav" aria-label="Main">
+          <a class="nav-link" href="#courses">Course</a>
+          <a class="nav-link" href="#included">What's included</a>
+          <a class="nav-link" href="#how">How it works</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <a class="btn small" href="#courses">View course</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="wrap hero">
+        <h1>Learn trading the structured way.</h1>
+        <p>The Trader Varry Course takes you from the basics of the stock market to complete trading strategies — clear lessons, real chart examples, and nothing you don't need.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#courses">View the course</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <div class="hero-meta">
+          <span>Beginner to advanced</span>
+          <span>Learn at your own pace</span>
+          <span>One-time payment</span>
+        </div>
+      </div>
+
+      <!-- Courses: drag carousel -->
+      <section class="block soft" id="courses">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>The course</h2>
+            <p>One complete course, shown in full below — everything from the basics to complete trading strategies.</p>
+          </div>
+
+          <div class="stage-shell">
+            <div class="stage" id="stage" tabindex="0" role="group" aria-label="Trader Varry Course">
+              <div class="track" id="track"></div>
+            </div>
+            <div class="ring-controls">
+              <button class="arrow-btn" id="prevBtn" type="button" aria-label="Previous course">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="dots" id="dots" role="tablist" aria-label="Choose a course"></div>
+              <button class="arrow-btn" id="nextBtn" type="button" aria-label="Next course">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <p class="drag-hint">Drag to browse &middot; tap a course to select it</p>
+          </div>
+
+          <!-- Details for the front course -->
+          <article class="details" id="details" aria-live="polite">
+            <div>
+              <span class="chip" id="dTag">Flagship course</span>
+              <h3 id="dTitle">Trader Varry Course</h3>
+              <p class="desc" id="dDesc"></p>
+              <div class="meta-row">
+                <div class="meta-item"><div class="meta-label">Level</div><div class="meta-value" id="dLevel"></div></div>
+              </div>
+            </div>
+            <div class="includes">
+              <h4>What you will learn</h4>
+              <ul id="dIncludes"></ul>
+            </div>
+            <div class="buy-row">
+              <button class="btn buy-btn" id="buyBtn" type="button">Buy Now</button>
+              <span class="price-note">Price to be announced</span>
+            </div>
+            <p class="note" id="buyNote" hidden>Payment link is being added — please check back shortly.</p>
+          </article>
+          <p class="sample-line">Course details shown are samples for now. Final syllabus and prices will be updated here by Trdervarry.</p>
+        </div>
+      </section>
+
+      <!-- What's included -->
+      <section class="block" id="included">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>What's included</h2>
+            <p>The course follows a straightforward format, from the first lesson to the last.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </div>
+              <h3>Structured video lessons</h3>
+              <p>Lessons are arranged in order, from the first concept to the complete strategy, so you always know what to learn next.</p>
+            </div>
+            <div class="feature">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+              </div>
+              <h3>Real chart examples</h3>
+              <p>Every concept is shown on actual market charts — entries, exits, and the reasoning behind each decision.</p>
+            </div>
+            <div class="feature">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </div>
+              <h3>Learn at your own pace</h3>
+              <p>Work through the lessons in order, at a pace that suits you, and revisit any topic whenever you need a refresher, on phone or computer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="block soft" id="how">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>How it works</h2>
+            <p>Three simple steps between you and the course material.</p>
+          </div>
+          <div class="grid-3">
+            <div class="step">
+              <div class="num" aria-hidden="true">1</div>
+              <h3>Get the course</h3>
+              <p>The Trader Varry Course above covers everything in one place — from market basics to complete trading strategies.</p>
+            </div>
+            <div class="step">
+              <div class="num" aria-hidden="true">2</div>
+              <h3>Complete your payment</h3>
+              <p>Pay once through the secure payment link on the course. There are no monthly fees and no renewals.</p>
+            </div>
+            <div class="step">
+              <div class="num" aria-hidden="true">3</div>
+              <h3>Start learning</h3>
+              <p>Your course access opens right after payment. Work through the lessons in order, at your own pace.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Is this course right for beginners?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>Yes. The Trader Varry Course starts from the basics of the stock market and builds up in order to complete strategies, so it works whether you are placing your first trade or already trading and want the full system in one place.</p>
+            </details>
+            <details>
+              <summary>How do I pay?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>A payment link is being added to the course. Once live, you will be able to pay once from the course above and get access immediately after payment.</p>
+            </details>
+            <details>
+              <summary>Is there a monthly fee or subscription?<span class="plus" aria-hidden="true">+</span></summary>
+              <p>No. You pay once for the course — there is no subscription and no monthly fee. Your access opens right after payment, so you can start learning straight away.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="wrap">
+        <div class="footer-in">
+          <div>
+            <div class="wordmark">TRDER<span>VARRY</span></div>
+            <p>The Trader Varry Course — from your first demat account to complete intraday and options strategies.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="#courses">Course</a>
+            <a href="#included">What's included</a>
+            <a href="#how">How it works</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Trdervarry. All rights reserved.</span>
+          <span>Trading involves risk. Courses are for education only, not financial advice.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ---------------- Course data (samples for now) ----------------
+      var CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      var COVERS = [
+        // Trader Varry Course — candlesticks + trend arrow
+        '<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<g stroke-linecap="round">' +
+            '<line x1="38" y1="52" x2="38" y2="98" stroke="#a1a1aa" stroke-width="3"/>' +
+            '<rect x="29" y="62" width="18" height="26" rx="2" fill="none" stroke="#ffffff" stroke-width="3"/>' +
+            '<line x1="76" y1="38" x2="76" y2="88" stroke="#a1a1aa" stroke-width="3"/>' +
+            '<rect x="67" y="48" width="18" height="30" rx="2" fill="#ffffff"/>' +
+            '<line x1="114" y1="26" x2="114" y2="74" stroke="#a1a1aa" stroke-width="3"/>' +
+            '<rect x="105" y="34" width="18" height="30" rx="2" fill="#ffffff"/>' +
+            '<polyline points="30,104 74,76 112,54 158,26" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polyline points="142,24 160,24 160,42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>' +
+          '</g></svg>'
+      ];
+
+      var COURSES = [
+        {
+          title: 'Trader Varry Course',
+          tag: 'Complete course',
+          level: 'All levels',
+          desc: 'The Trader Varry Course covers everything in one place — market basics, technical analysis, price action, risk management and full trading strategies, taught in order from start to finish.',
+          includes: [
+            'Market basics, chart reading and candlestick patterns',
+            'Price action, support & resistance and trend strategies',
+            'Risk management, position sizing and trading psychology',
+            'Complete intraday and positional trading setups'
+          ]
+        }
+      ];
+
+      // ---------------- Build the course carousel ----------------
+      var stage = document.getElementById('stage');
+      var track = document.getElementById('track');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var GAP = 22;
+
+      function buildFaces() {
+        var html = '';
+        for (var i = 0; i < COURSES.length; i++) {
+          var c = COURSES[i];
+          html +=
+            '<div class="face" data-face="' + i + '">' +
+              '<div class="cover">' + COVERS[i] + '</div>' +
+              '<div class="face-body">' +
+                '<span class="chip">' + c.level + '</span>' +
+                '<div class="face-title">' + c.title + '</div>' +
+              '</div>' +
+            '</div>';
+        }
+        track.innerHTML = html;
+      }
+
+      function cardStep() {
+        var f = track.children[0];
+        return f ? f.offsetWidth + GAP : 274;
+      }
+
+      // ---------------- Details panel + dots ----------------
+      var detailsEl = document.getElementById('details');
+      var dotsEl = document.getElementById('dots');
+      var currentCourse = -1;
+
+      var dotBtns = [];
+      COURSES.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Show ' + c.title);
+        b.addEventListener('click', function () { goToCourse(i); });
+        dotsEl.appendChild(b);
+        dotBtns.push(b);
+      });
+
+      function frontCourseIndex(p) {
+        return Math.max(0, Math.min(COURSES.length - 1, Math.round(p)));
+      }
+
+      function showCourse(i) {
+        if (i === currentCourse) return;
+        currentCourse = i;
+        var c = COURSES[i];
+        function fill() {
+          document.getElementById('dTag').textContent = c.tag;
+          document.getElementById('dTitle').textContent = c.title;
+          document.getElementById('dDesc').textContent = c.desc;
+          document.getElementById('dLevel').textContent = c.level;
+          document.getElementById('dIncludes').innerHTML = c.includes.map(function (t) {
+            return '<li>' + CHECK + '<span>' + t + '</span></li>';
+          }).join('');
+          document.getElementById('buyNote').hidden = true;
+          detailsEl.classList.remove('fading');
+        }
+        if (reduced) { fill(); return; }
+        detailsEl.classList.add('fading');
+        setTimeout(fill, 140);
+      }
+
+      function paintDots(rot) {
+        var ci = frontCourseIndex(rot);
+        dotBtns.forEach(function (b, i) {
+          b.classList.toggle('active', i === ci);
+          b.setAttribute('aria-selected', String(i === ci));
+        });
+      }
+
+      // ---------------- Carousel engine: drag + momentum + snap ----------------
+      var pos = 0;            // current position, in card units (0 = first course centred)
+      var anim = null;        // active snap/tween animation
+
+      function clampPos(p) { return Math.max(0, Math.min(COURSES.length - 1, p)); }
+
+      function render() {
+        var w = track.children[0] ? track.children[0].offsetWidth : 252;
+        var x = stage.clientWidth / 2 - w / 2 - pos * cardStep();
+        track.style.transform = 'translateX(' + x + 'px)';
+        for (var i = 0; i < track.children.length; i++) {
+          var d = Math.abs(i - pos);
+          track.children[i].style.opacity = String(Math.max(0.35, 1 - d * 0.35));
+          track.children[i].style.transform = 'scale(' + (1 - Math.min(d, 1) * 0.05) + ')';
+        }
+        paintDots(pos);
+      }
+
+      function cancelAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+
+      function animateTo(target, dur) {
+        cancelAnim();
+        target = clampPos(target);
+        if (reduced || dur <= 0) { pos = target; render(); showCourse(frontCourseIndex(pos)); return; }
+        var from = pos, start = null;
+        function frame(ts) {
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var e = 1 - Math.pow(1 - t, 3);
+          pos = from + (target - from) * e;
+          render();
+          if (t < 1) { anim = requestAnimationFrame(frame); }
+          else { anim = null; showCourse(frontCourseIndex(pos)); }
+        }
+        anim = requestAnimationFrame(frame);
+      }
+
+      function snap() { animateTo(Math.round(pos), 380); }
+
+      function goToCourse(ci) { animateTo(ci, 480); }
+      function goToFace(faceIdx) { goToCourse(faceIdx); }
+
+      // Drag handling (pointer events cover mouse + touch)
+      var dragging = false, startX = 0, startPos = 0, lastX = 0, lastT = 0, velocity = 0, moved = 0, downFace = null;
+
+      stage.addEventListener('pointerdown', function (e) {
+        cancelAnim();
+        dragging = true; moved = 0;
+        startX = lastX = e.clientX; startPos = pos; velocity = 0; lastT = performance.now();
+        downFace = e.target.closest ? e.target.closest('.face') : null;
+        stage.classList.add('dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(dx));
+        pos = Math.max(-0.35, Math.min(COURSES.length - 0.65, startPos - dx / cardStep()));
+        var now = performance.now();
+        var dt = now - lastT;
+        if (dt > 0) velocity = (e.clientX - lastX) / dt; // px per ms
+        lastX = e.clientX; lastT = now;
+        render();
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('dragging');
+        if (moved < 6 && downFace) {
+          // A tap: bring that face to the front.
+          goToFace(parseInt(downFace.getAttribute('data-face'), 10));
+          return;
+        }
+        // Momentum: keep gliding with decaying velocity, then snap.
+        var v = -velocity / cardStep(); // cards per ms
+        var last = performance.now();
+        function glide(now) {
+          var dt = now - last; last = now;
+          pos += v * dt;
+          v *= Math.pow(0.94, dt / 16.7);
+          render();
+          if (Math.abs(v) > 0.00004 && pos > -0.35 && pos < COURSES.length - 0.65) { anim = requestAnimationFrame(glide); }
+          else { anim = null; snap(); }
+        }
+        if (Math.abs(v) > 0.00004 && !reduced) { anim = requestAnimationFrame(glide); }
+        else { snap(); }
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      // Buttons + keyboard
+      document.getElementById('prevBtn').addEventListener('click', function () {
+        animateTo(Math.round(pos) - 1, 420);
+      });
+      document.getElementById('nextBtn').addEventListener('click', function () {
+        animateTo(Math.round(pos) + 1, 420);
+      });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); animateTo(Math.round(pos) - 1, 420); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); animateTo(Math.round(pos) + 1, 420); }
+      });
+
+      // Buy button: payment link not wired up yet, so say so honestly.
+      document.getElementById('buyBtn').addEventListener('click', function () {
+        var note = document.getElementById('buyNote');
+        note.hidden = false;
+        note.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      });
+
+      // Init
+      buildFaces();
+      if (COURSES.length < 2) {
+        document.querySelector('.ring-controls').style.display = 'none';
+        var dragHint = document.querySelector('.drag-hint');
+        if (dragHint) dragHint.style.display = 'none';
+      }
+      render();
+      showCourse(0);
+      window.addEventListener('resize', render);
+    </script>
+  </body>
+</html>
